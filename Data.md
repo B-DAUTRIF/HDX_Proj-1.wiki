@@ -1,13 +1,3 @@
-This space is about humanitarian data and how to get, process, analyse and share it. Here I put some links to APIs, servers, organisations involved into humanitarian data.
-
-## Data-hubs in humanitarian coordination :
-
-[HDX_Proj-1](https://github.com/Ben-zie/HDX_Proj-1/tree/main)
-(Set of scripts to work with the "[Humanitarian Data eXchange](https://data.humdata.org/ "HDX Main page")" API)
----
-By Benjamin DAUTRIF    
-Start date : 10/26/2023  
-
 ## HDX :
 ###  **The HDX "ressources for developpers" page**    
 https://data.humdata.org/faqs/devs
