@@ -32,10 +32,10 @@ c("Insect Infestation","Mud Slide","Tsunami",
  "Severe Local Storm","Wild Fire","Tropical Cyclone",
  "Flood")  
 
-# Liste des ORGANISATIONS : 
+## Liste des ORGANISATIONS : 
 
 ```{r ORGANISATIONS, echo=TRUE}
-# Simple request to get the list [Disasters_names] :
+## Simple request to get the list [Organisation] :
 
 x=request("https://api.reliefweb.int/v1/references/organization-types/")
 y=req_perform(x)
@@ -48,6 +48,6 @@ for(i in seq(1,length(w_2$data))){
 organisation_list
 ```
 
-Organisation types in HDX-API :
+## Organisation types in HDX-API :
 
 c("Red Cross/Red Crescent Movement","Non-governmental Organization","International Organization","Academic and Research Institution","Other","Media","Government")
