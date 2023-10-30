@@ -5,8 +5,11 @@ https://www.gdacs.org/
 ###  **The HDX "ressources for developpers" page**    
 https://data.humdata.org/faqs/devs
 
-### HXL
+### HXL       
+*Client*       
 https://proxy.hxlstandard.org/data/source
+*web site*       
+https://hxlstandard.org/       
 
 ### **R client package for HDX-API**       
 *Source code*    
