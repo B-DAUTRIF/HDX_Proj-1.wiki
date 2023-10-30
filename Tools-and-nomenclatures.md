@@ -2,10 +2,6 @@
 JIPS Essential Toolkit :       
 https://jet.jips.org/
 
-## IM Toolkit :    
-https://humanitarian.atlassian.net/wiki/spaces/imtoolbox/overview?homepageId=42012406
-
-
 ## Coordination sites :     
 OCHA    
 https://www.humanitarianresponse.info/      
