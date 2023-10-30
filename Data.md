@@ -1,9 +1,5 @@
 My concern here is about humanitarian data and how to get, process, analyse and share it. Here I put some links to APIs, servers, organisations involved into humanitarian data.
 
-# Tools and nomenclatures :
-
-[IM-Toolbox]("https://humanitarian.atlassian.net/wiki/spaces/imtoolbox/overview?homepageId=42012406")
-
 # DATAs 
 
 [HDX_Proj-1](https://github.com/Ben-zie/HDX_Proj-1/tree/main)
