@@ -48,6 +48,6 @@ for(i in seq(1,length(w_2$data))){
 organisation_list
 ```
 
-## Organisation types in HDX-API :
+Organisation types in HDX-API :
 
 c("Red Cross/Red Crescent Movement","Non-governmental Organization","International Organization","Academic and Research Institution","Other","Media","Government")
