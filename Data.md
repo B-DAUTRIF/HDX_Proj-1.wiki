@@ -9,7 +9,7 @@ https://data.humdata.org/faqs/devs
 *Source code*    
 https://gitlab.com/dickoa/rhdx/     
 *Quick tutorial*       
-https://dickoa.gitlab.io/rhdx/index.html
+https://dickoa.gitlab.io/rhdx/index.html      
 *Humanitarian-user-groupe*      
 https://humanitarian-user-group.github.io/post/rhdx_demo/          
 
