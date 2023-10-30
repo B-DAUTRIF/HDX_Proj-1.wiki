@@ -8,8 +8,10 @@ https://data.humdata.org/faqs/devs
 ### **R client package for HDX-API**       
 *Source code*    
 https://gitlab.com/dickoa/rhdx/     
+
 *Quick tutorial*       
 https://dickoa.gitlab.io/rhdx/index.html
+
 *Humanitarian-user-groupe*
 https://humanitarian-user-group.github.io/post/rhdx_demo/          
 
