@@ -22,6 +22,5 @@ https://hdx-python-api.readthedocs.io/en/latest/
 *HDX Python Utilities*       
 https://hdx-python-utilities.readthedocs.io/en/latest/
 
-## RelifWeb
 ### **The relief-web API online documentation** 
 https://apidoc.rwlabs.org/
