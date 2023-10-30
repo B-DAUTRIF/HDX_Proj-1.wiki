@@ -16,7 +16,7 @@ https://humanitarian-user-group.github.io/post/rhdx_demo/
 ### **Python client package for HDX-API**      
 *Main documentation*     
 https://hdx-python-api.readthedocs.io/en/latest/     
-### **HDX Python Utilities**       
+*HDX Python Utilities*       
 https://hdx-python-utilities.readthedocs.io/en/latest/
 
 ## RelifWeb
