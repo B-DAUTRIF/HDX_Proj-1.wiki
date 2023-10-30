@@ -1,7 +1,22 @@
-# Liste des DISASTERS : 
+[HDX_Proj-1](https://github.com/Ben-zie/HDX_Proj-1/tree/main)
+(Set of scripts to work with the "[Humanitarian Data eXchange](https://data.humdata.org/ "HDX Main page")" API)
+---
+By Benjamin DAUTRIF    
+Start date : 10/26/2023  
+
+[HDX_Proj-1](https://github.com/Ben-zie/HDX_Proj-1/tree/main)
+(Set of scripts to work with the "[Humanitarian Data eXchange](https://data.humdata.org/ "HDX Main page")" API)
+---
+By Benjamin DAUTRIF    
+Start date : 10/26/2023  
+
+
+# For RELIEFWEB API :    
+
+## Liste des DISASTERS :     
 
 ```{r DISASTERS, echo=TRUE}
-# Simple request to get the list [Disasters_names] :
+## Simple request to get the list [Disasters_names] :
 
 x=request("https://api.reliefweb.int/v1/references/disaster-types/")
 y=req_perform(x)
