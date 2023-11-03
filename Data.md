@@ -1,5 +1,14 @@
+
+# SOURCES :       
+
 ## GDACS      
 https://www.gdacs.org/
+## **The relief-web API online documentation** 
+https://apidoc.rwlabs.org/       
+## **Internal Displacement Monitoring Center**       
+https://www.internal-displacement.org/
+
+# CLIENTS :       
 
 ## HDX
 ###  **The HDX "ressources for developpers" page**    
@@ -26,7 +35,3 @@ https://hdx-python-api.readthedocs.io/en/latest/
 https://hdx-python-utilities.readthedocs.io/en/latest/      
 *Repository of the package*       
 https://pypi.org/project/hdx-python-api/      
-
-
-## **The relief-web API online documentation** 
-https://apidoc.rwlabs.org/
