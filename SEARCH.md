@@ -1,6 +1,6 @@
-# Worksheet for searching in the HDX database : 
+# Worksheet for searching in the HDX database
 
-## Search for words :     
+## Search for words     
 
 See HDX_SEARCH function in "R_HDX_client_1.Rmd" : 
 
@@ -12,9 +12,9 @@ _temp = search_datasets("keyword")_
 
 Where multiple "keywords" can be used, synthax being : "word_1 word_2 ... word_n"
 
-## Get informations about the pool : 
+## Get informations about the pool 
 
-## Search in results by tag-names : 
+## Search in results by tag-names 
 
 We can view *tag-names* presents in the whole selection : 
 
@@ -28,7 +28,7 @@ And then get *datasets* in *selection* :
 
 _temp_selected = y[mask]_
 
-###  Function :
+###  Function 
 
 1. print a list of TAGs presents in the selection 
 
@@ -44,8 +44,20 @@ SEARCH_IN_SELECTION = function(y){
   return(temp_selected)          
 }               
 
-## Select *datasets* using HDX functions : 
+## Select *datasets* using HDX functions 
 
-*temp* is a list of selected HDX.datasets. We now want to extract informations about it, using a *lapply* and HDX functions. Here an example with *get_dataset_date* function :
+*temp* being a list of selected HDX.datasets, we now want to extract informations of it using a *lapply*. This method exposes easily **HDX functions**. Here an example with *get_dataset_date* function :
 
-_lapply(temp_selected,function(x){get_dataset_date(x)})_
+### Selection by date in results : 
+
+Get the list of dates (given as CHARACTERE) : 
+_temp_date = lapply(temp_selected,function(x){get_dataset_date(x)})_
+
+Gives opportunity for statistic observations by date : 
+_hist(table(unlist(temp_date)_
+
+# Each dataset has a [from;to] pattenr. Here are two columns [Min;Max] :
+
+    _min_date_raw = unlist(lapply(temp_date,function(x){print(x[1])}))_  
+
+    _max_date_raw = unlist(lapply(temp_date,function(x){print(x[2])}))_
