@@ -14,6 +14,16 @@ Where multiple "keywords" can be used, synthax being : "word_1 word_2 ... word_n
 
 ## Get informations about the pool : 
 
-*temp* is a list of selected HDX.datasets. We now want to extract informations about it, using a *lapply* and HDX functions :
+### Search in results by tag-names : 
+
+We can view *tag-names* presents in the whole selection : 
+
+_unique(unlist(lapply(y,function(x){get_tags_names(x)})))_
+
+And then generate a selection-mask for selection regarding specific tags : 
+
+_unlist(lapply(y,function(x){sum(get_tags_names(x)=="hxl")}))_
+
+*temp* is a list of selected HDX.datasets. We now want to extract informations about it, using a *lapply* and HDX functions. Here an example with  :
 
 _lapply(y,function(x){get_dataset_date(x)})_
