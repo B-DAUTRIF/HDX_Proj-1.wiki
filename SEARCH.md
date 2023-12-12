@@ -4,11 +4,11 @@
 
 See HDX_SEARCH function in "R_HDX_client_1.Rmd" : 
 
-_temp = HDX_SEARCH()_
+`temp = HDX_SEARCH()`
 
 or : 
 
-_temp = search_datasets("keyword")_
+`temp = search_datasets("keyword")`
 
 Where multiple "keywords" can be used, synthax being : "word_1 word_2 ... word_n"
 
@@ -18,15 +18,15 @@ Where multiple "keywords" can be used, synthax being : "word_1 word_2 ... word_n
 
 We can view *tag-names* presents in the whole selection : 
 
-_unique(unlist(lapply(y,function(x){get_tags_names(x)})))_
+`unique(unlist(lapply(y,function(x){get_tags_names(x)})))`
 
 And then generate a selection-mask for selection regarding specific tags : 
 
-_mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)=="hxl")}))_
+`mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)=="hxl")}))`
 
 And then get *datasets* in *selection* : 
 
-_temp_selected = y[mask]_
+`temp_selected = y[mask]`
 
 ###  Function 
 
@@ -56,7 +56,7 @@ _temp_selected = y[mask]_
 
 Gives opportunity for statistic observations by date : 
 
-_hist(table(unlist(temp_date)_
+`hist(table(unlist(temp_date)`
 
 **Each dataset has a [from;to] pattenr. Here are two columns [Min;Max] :**
 
