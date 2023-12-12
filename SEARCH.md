@@ -52,7 +52,7 @@ SEARCH_IN_SELECTION = function(y){
 
 Get the list of dates (given as CHARACTERE) :  
 
-_temp_date = lapply(temp_selected,function(x){get_dataset_date(x)})_
+`_temp_date = lapply(temp_selected,function(x){get_dataset_date(x)})_`
 
 Gives opportunity for statistic observations by date : 
 
@@ -60,6 +60,6 @@ _hist(table(unlist(temp_date)_
 
 # Each dataset has a [from;to] pattenr. Here are two columns [Min;Max] :
 
-    _min_date_raw = unlist(lapply(temp_date,function(x){print(x[1])}))_  
+_min_date_raw = unlist(lapply(temp_date,function(x){print(x[1])}))_  
 
-    _max_date_raw = unlist(lapply(temp_date,function(x){print(x[2])}))_
+_max_date_raw = unlist(lapply(temp_date,function(x){print(x[2])}))_
