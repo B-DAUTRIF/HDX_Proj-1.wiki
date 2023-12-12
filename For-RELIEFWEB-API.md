@@ -1,5 +1,3 @@
-# For RELIEFWEB API :    
-
 ## Liste des DISASTERS :     
 
 ```{r DISASTERS, echo=TRUE}
