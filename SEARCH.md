@@ -26,7 +26,7 @@ _mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)=="hxl")}))_
 
 And then get *datasets* in *selection* : 
 
-y = mask
+temp_selected = y[mask]
 
 *temp* is a list of selected HDX.datasets. We now want to extract informations about it, using a *lapply* and HDX functions. Here an example with  :
 
