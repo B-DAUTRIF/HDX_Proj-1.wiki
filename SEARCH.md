@@ -14,7 +14,7 @@ Where multiple "keywords" can be used, synthax being : "word_1 word_2 ... word_n
 
 ## Get informations about the pool : 
 
-### Search in results by tag-names : 
+## Search in results by tag-names : 
 
 We can view *tag-names* presents in the whole selection : 
 
@@ -28,6 +28,8 @@ And then get *datasets* in *selection* :
 
 _temp_selected = y[mask]_
 
-*temp* is a list of selected HDX.datasets. We now want to extract informations about it, using a *lapply* and HDX functions. Here an example with  :
+## Select *datasets* using HDX functions : 
 
-_lapply(y,function(x){get_dataset_date(x)})_
+*temp* is a list of selected HDX.datasets. We now want to extract informations about it, using a *lapply* and HDX functions. Here an example with *get_dataset_date* function :
+
+_lapply(temp_selected,function(x){get_dataset_date(x)})_
