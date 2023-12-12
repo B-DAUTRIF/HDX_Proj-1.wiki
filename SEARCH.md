@@ -36,13 +36,13 @@ _temp_selected = y[mask]_
 
 3. return a SUBSET of datasets regarding this TAG
 
-SEARCH_IN_SELECTION = function(y){          
+`SEARCH_IN_SELECTION = function(y){          
   print(unique(unlist(lapply(y,function(x){get_tags_names(x)}))))          
   clef_recherche = readline("Enter TAG for selection : \n")          
   mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)==clef_recherche)}))          
   temp_selected = y[mask]          
   return(temp_selected)          
-}               
+}`               
 
 ## Select *datasets* using HDX functions 
 
@@ -52,7 +52,7 @@ SEARCH_IN_SELECTION = function(y){
 
 Get the list of dates (given as CHARACTERE) :  
 
-`_temp_date = lapply(temp_selected,function(x){get_dataset_date(x)})_`
+`temp_date = lapply(temp_selected,function(x){get_dataset_date(x)})`
 
 Gives opportunity for statistic observations by date : 
 
@@ -60,6 +60,6 @@ _hist(table(unlist(temp_date)_
 
 # Each dataset has a [from;to] pattenr. Here are two columns [Min;Max] :
 
-_min_date_raw = unlist(lapply(temp_date,function(x){print(x[1])}))_  
+`min_date_raw = unlist(lapply(temp_date,function(x){print(x[1])}))`  
 
-_max_date_raw = unlist(lapply(temp_date,function(x){print(x[2])}))_
+`max_date_raw = unlist(lapply(temp_date,function(x){print(x[2])}))`
