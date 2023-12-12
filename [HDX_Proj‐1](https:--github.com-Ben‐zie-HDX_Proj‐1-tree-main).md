@@ -1,4 +1,3 @@
-[HDX_Proj-1](https://github.com/Ben-zie/HDX_Proj-1/tree/main)
 (Set of scripts to work with the "[Humanitarian Data eXchange](https://data.humdata.org/ "HDX Main page")" API)
 ---
 By Benjamin DAUTRIF    
