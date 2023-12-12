@@ -50,10 +50,12 @@ SEARCH_IN_SELECTION = function(y){
 
 ### Selection by date in results : 
 
-Get the list of dates (given as CHARACTERE) : 
+Get the list of dates (given as CHARACTERE) :  
+
 _temp_date = lapply(temp_selected,function(x){get_dataset_date(x)})_
 
 Gives opportunity for statistic observations by date : 
+
 _hist(table(unlist(temp_date)_
 
 # Each dataset has a [from;to] pattenr. Here are two columns [Min;Max] :
