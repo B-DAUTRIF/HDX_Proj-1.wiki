@@ -30,6 +30,12 @@ _temp_selected = y[mask]_
 
 ###  Function :
 
+1. print a list of TAGs presents in the selection 
+
+2. ask to tape a KEYWORD from the list given
+
+3. return a SUBSET of datasets regarding this TAG
+
 SEARCH_IN_SELECTION = function(y){          
   print(unique(unlist(lapply(y,function(x){get_tags_names(x)}))))          
   clef_recherche = readline("Enter TAG for selection : \n")          
