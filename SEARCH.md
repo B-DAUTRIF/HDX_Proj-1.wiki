@@ -22,7 +22,11 @@ _unique(unlist(lapply(y,function(x){get_tags_names(x)})))_
 
 And then generate a selection-mask for selection regarding specific tags : 
 
-_unlist(lapply(y,function(x){sum(get_tags_names(x)=="hxl")}))_
+_mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)=="hxl")}))_
+
+And then get *datasets* in *selection* : 
+
+y = mask
 
 *temp* is a list of selected HDX.datasets. We now want to extract informations about it, using a *lapply* and HDX functions. Here an example with  :
 
