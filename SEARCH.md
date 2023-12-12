@@ -36,19 +36,13 @@ _temp_selected = y[mask]_
 
 3. return a SUBSET of datasets regarding this TAG
 
-`SEARCH_IN_SELECTION = function(y){          
-
-  print(unique(unlist(lapply(y,function(x){get_tags_names(x)}))))          
-
-  clef_recherche = readline("Enter TAG for selection : \n")          
-
-  mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)==clef_recherche)}))          
-
-  temp_selected = y[mask]          
-
-  return(temp_selected)          
-
-}`               
+`SEARCH_IN_SELECTION = function(y){`          
+`  print(unique(unlist(lapply(y,function(x){get_tags_names(x)}))))`          
+`  clef_recherche = readline("Enter TAG for selection : \n")`          
+`  mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)==clef_recherche)}))`          
+`  temp_selected = y[mask]`          
+`  return(temp_selected)`          
+`}`               
 
 ## Select *datasets* using HDX functions 
 
