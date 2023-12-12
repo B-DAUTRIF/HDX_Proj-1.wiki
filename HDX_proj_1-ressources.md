@@ -16,6 +16,9 @@ https://data.humdata.org/faqs/devs
 
 ## **R client package for HDX-API : RHDX** :    
 [*Source code*](https://gitlab.com/dickoa/rhdx/)       
+
+## **DisasteR api : ReliefWeb for R**
+https://rdrr.io/cran/disastr.api/
 [*Quick tutorial*](https://dickoa.gitlab.io/rhdx/index.html)    
 
 ## **Python client package for HDX** :     
