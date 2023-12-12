@@ -28,6 +28,16 @@ And then get *datasets* in *selection* :
 
 _temp_selected = y[mask]_
 
+###  Function :
+
+SEARCH_IN_SELECTION = function(y){
+  print(unique(unlist(lapply(y,function(x){get_tags_names(x)}))))
+  clefs_recherche = readline("Enter TAG for selection : \n")
+  mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)=="hxl")}))
+  temp_selected = y[mask]
+  return(temp_selected)
+}
+
 ## Select *datasets* using HDX functions : 
 
 *temp* is a list of selected HDX.datasets. We now want to extract informations about it, using a *lapply* and HDX functions. Here an example with *get_dataset_date* function :
