@@ -30,11 +30,11 @@ URL of the reliefWeb API :
 
 `library("rjson")`
 
-## ENDPOINT definition :
+## 1. ENDPOINT definition :
 
 An *"endpoint"* must be chosen to define the type of documents to search in. *"parameters"* are given in two vectors : [FIELD] and [VALUE] of the same length. For more information on parameters, see [API documentation]("https://apidoc.rwlabs.org/parameters"). **Client is composed of 3 functions** for the 3 steps :               
 
-## Make a REQUEST 
+### Make a REQUEST 
 
 To the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT : 
 
@@ -52,7 +52,7 @@ To the ReliefWeb API specifying the TYPE of document corresponding to specific E
 
 
 
-## Summarizing results : 
+## 2. Summarizing results : 
 
 Depending on END_POINTS, structure of results are different (eg. "title" for REPORTS while "name" for DISASTERS). This function summarizes results : 
 
@@ -75,7 +75,7 @@ Depending on END_POINTS, structure of results are different (eg. "title" for REP
 `print(res$data[i][[1]]$fields$",fields[field],")}",sep="")))`             
 `}`             
 
-## Get ARGUMENTS, perform the REQUEST and EXTRACT the JSON : 
+## 3. Get ARGUMENTS, perform the REQUEST and EXTRACT the JSON : 
 
 Perform a request that covers multi-arguments and operators :                             
 `param_call_2 <- function(endpoint = 1, limit = NULL,field=NULL,value=NULL,operator=NULL){`                            
@@ -146,7 +146,7 @@ Print URL for debugging :
   `return(res)`                            
 `}`         
 
-## Get items on results, visit Web-Page, download
+## 4. Get items on results, visit Web-Page, download
 
 This function is a "last step" function, that gives choice in results and exposes links to Web-Pages : 
 
@@ -187,7 +187,7 @@ Return chosen item
   `return(item)`                              
 `}`                              
 
-### Function 1 :
+### Function 1 
 
 `req_call <- function(var_endpoint){`             
   `endpoints = c(`             
@@ -208,7 +208,49 @@ Return chosen item
   `return(req)`             
 `}`             
 
-### Function 2                                                                                   
+### Function 2
+
+`res_summary <- function(res, field, lim = 100){`                                                      
+`fields = c(`                                                      
+    `"title", # reports`                                                      
+    `"name", # disasters`                                                      
+    `"name", # "countries",`                                                      
+    `"title", # "jobs",`                                                      
+    `"title", # "training",`                                                      
+    `"name", # "sources",`                                                      
+    `"title", # "blog",`                                                      
+    `"title" # "book",`                                                      
+  `)`                                                      
+`eval(parse(text = paste("`                                                      
+`for(i in seq(1,lim)){`                                                      
+`print(res$data[i][[1]]$fields$",fields[field],")}",sep="")))`                                                      
+`}`                                                      
+
+### Function 3 
+
+`GRAB_SEARCH = function(res) {`                                                                        
+  `title_list = lapply(res$data, function(x) {`                                                                        
+    `print(x$fields)`                                                                        
+  `})`                                                                        
+  `print(title_list)`                                                                        
+  `y = as.numeric(readline("Choose ressource to view on web : \n"))`                                                                        
+  `field = readline("Choose a field to view : \n")`                                                                        
+  `web_page = readline("Do you want to open web-page (Y/N) : \n")`
+  `item = eval(parse(text = paste0("res$data[[", y, "]]$", field)))`                                                                                                                                                
+                                                                                                                                                  
+  `if (web_page == "Y" |web_page == "y") {`                                                                        
+    `web_page_url = capture.output(cat(`                                                                        
+      `"http://reliefweb.int/taxonomy/term/",`                                                                        
+      `res$data[[y]]$id,`                                                                        
+      `sep =`                                                                        
+        `""`                                                                        
+    `))`                                                                        
+    `browseURL(url = web_page_url)`                                                                        
+  `}`                                                                        
+  `return(item)`                                                                        
+`}`                                                                        
+
+### Function 3 :                                                                                    
                                                                                    
 `param_call_2 <- function(endpoint = 1, limit = NULL,field=NULL,value=NULL,date.start=NULL,date.end=NULL,operator=NULL){`                                                                                   
                                                                                      
@@ -301,28 +343,4 @@ Return chosen item
   `print(res_summary(res,field = endpoint,lim = limit))`                                                                                   
   `return(res)`                                                                                   
 `}`                                                                                   
-
-### Function 3
-
-`GRAB_SEARCH = function(res) {`                                                                        
-  `title_list = lapply(res$data, function(x) {`                                                                        
-    `print(x$fields)`                                                                        
-  `})`                                                                        
-  `print(title_list)`                                                                        
-  `y = as.numeric(readline("Choose ressource to view on web : \n"))`                                                                        
-  `field = readline("Choose a field to view : \n")`                                                                        
-  `web_page = readline("Do you want to open web-page (Y/N) : \n")`
-  `item = eval(parse(text = paste0("res$data[[", y, "]]$", field)))`                                                                                                                                                
-                                                                                                                                                  
-  `if (web_page == "Y" |web_page == "y") {`                                                                        
-    `web_page_url = capture.output(cat(`                                                                        
-      `"http://reliefweb.int/taxonomy/term/",`                                                                        
-      `res$data[[y]]$id,`                                                                        
-      `sep =`                                                                        
-        `""`                                                                        
-    `))`                                                                        
-    `browseURL(url = web_page_url)`                                                                        
-  `}`                                                                        
-  `return(item)`                                                                        
-`}`                                                                        
 
