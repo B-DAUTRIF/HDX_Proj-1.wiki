@@ -202,3 +202,27 @@ Invite to choose :
 Return chosen item                                
   `return(item)`                              
 `}`                              
+
+### Function 
+
+`GRAB_SEARCH = function(res) {`                                                                        
+  `title_list = lapply(res$data, function(x) {`                                                                        
+    `print(x$fields)`                                                                        
+  `})`                                                                        
+  `print(title_list)`                                                                        
+  `y = as.numeric(readline("Choose ressource to view on web : \n"))`                                                                        
+  `field = readline("Choose a field to view : \n")`                                                                        
+  `web_page = readline("Do you want to open web-page (Y/N) : \n")`
+  `item = eval(parse(text = paste0("res$data[[", y, "]]$", field)))`                                                                                                                                                
+                                                                                                                                                  
+  `if (web_page == "Y" |web_page == "y") {`                                                                        
+    `web_page_url = capture.output(cat(`                                                                        
+      `"http://reliefweb.int/taxonomy/term/",`                                                                        
+      `res$data[[y]]$id,`                                                                        
+      `sep =`                                                                        
+        `""`                                                                        
+    `))`                                                                        
+    `browseURL(url = web_page_url)`                                                                        
+  `}`                                                                        
+  `return(item)`                                                                        
+`}`                                                                        
