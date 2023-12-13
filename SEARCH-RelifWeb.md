@@ -126,7 +126,8 @@ Then construct URL for arguments :
 - OPERATOR is to be given only once, thus a single variable :                             
   `if(!is.null(operator)){`                            
       `operator = capture.output(cat("query[operator]=",operator,sep = ""))`                            
-  `}`                            
+  `}`                          
+### Make URL 
 Get the API-URL for Relief Web and ADD LIMIT :                            
   `kickstart = paste0(req$url,limit1)`                            
 Depending on args, ADD PARAMETERS to request :                             
@@ -141,12 +142,12 @@ each arg MUST be separated by a "&"
   `}`                            
 Print URL for debugging :                             
   `print(temp)`                                                        
-Perform request :                             
+### Perform request :                             
   `request = request(temp)`                            
   `resp = req_perform(request)`                            
-**Extract JSON** :                             
+### **Extract JSON** :                             
   `res = resp_body_json(resp)`                                                        
-Print infos :                             
+### Print infos :                             
   `print("for :")`                            
   `print(res$href)`                                                                                    
   `print("had :")`                            
@@ -154,7 +155,7 @@ Print infos :
   `print("got :")`                            
   `print(res$count)`                            
 
-Print summary by types :                             
+### Print summary by types :                             
 - endpoint = 1 -> reports -> title                            
 - endpoint = 2 -> disasters -> name                                                                               
   `print(res_summary(res,field = endpoint,lim = limit))`                            
