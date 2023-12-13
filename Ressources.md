@@ -34,3 +34,7 @@ https://hdx-python-api.readthedocs.io/en/latest/
 https://hdx-python-utilities.readthedocs.io/en/latest/      
 *Repository of the package*       
 https://pypi.org/project/hdx-python-api/      
+ 
+## **DisasteR api : ReliefWeb for R**            
+https://rdrr.io/cran/disastr.api/            
+[*Quick tutorial*](https://dickoa.gitlab.io/rhdx/index.html)       
