@@ -32,7 +32,7 @@ For more information on parameters, see [API documentation]("https://apidoc.rwla
 
 ### Client is composed of 3 functions :    
 
-###Make a REQUEST to the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT : 
+### Make a REQUEST to the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT : 
 
 Get to the API as URL : 
 
@@ -90,3 +90,77 @@ Depending on END_POINTS, structure of results are different (eg. "title" for REP
 `print(res$data[i][[1]]$fields$",fields[field],")}",sep="")))`             
 `}`             
 
+### Get ARGUMENTS, perform the REQUEST and EXTRACT the JSON : 
+
+Perform a request that covers multi-arguments and operators :
+
+`# Perform a request that covers multi-arguments and operators :`                            
+`param_call_2 <- function(endpoint = 1, limit = NULL,field=NULL,value=NULL,operator=NULL){`                            
+                              
+  `# First call a request on the Relief Web aPI :`                            
+  `req = req_call(endpoint)`                            
+                              
+  `# limit argument (if not given in arg. se limit in IF method) :`                            
+  `if (is.null(limit) == TRUE | is.numeric(limit) == TRUE) {`                            
+    `limit1 <-`                            
+      `ifelse(is.null(limit) == TRUE,`                            
+             `"&limit=100",`                            
+             `paste0("&limit=", limit))`                            
+  `} else{`                            
+    `stop(`                            
+      `"The argument 'limit' requires a NULL or numeric value.",`                            
+      `call. = FALSE`                            
+    `)`                            
+  `}`                            
+  `# In this version, VALUES and FIELDS are PAIRED : meaning it MUST be passed as TWO VECTORS of the same size (see example) :`                            
+  `values = c()`                            
+  `for(i in seq(1,length(value))){`                            
+    `if(!is.null(field[i])){`                            
+      `values = append(values, capture.output(cat("query[fields][]=",field[i],sep = "")))`                            
+    `}`                            
+    `if(!is.null(value[i])){`                            
+      `values = append(values, capture.output(cat("query[value]=",value[i],sep = "")))`                            
+    `}`                            
+  `}`                            
+  `# OPERATOR is to be given only once : `                            
+  `if(!is.null(operator)){`                            
+      `operator = capture.output(cat("query[operator]=",operator,sep = ""))`                            
+  `}`                            
+  `# get the API-URL for Relief Web and ADD LIMIT :`                            
+  `kickstart = paste0(req$url,limit1)`                            
+  `# Depending on args, ADD PARAMETERS to request :`                            
+  `# - each arg MUST be separated by a "&"`                            
+  `if(!is.null(values)){`                            
+    `temp = capture.output(cat(values,sep = "&"))`                            
+    `temp = capture.output(cat(temp,operator,sep = "&"))`                            
+    `temp = capture.output(cat("&",temp,sep = ""))`                            
+    `temp = capture.output(cat(kickstart,temp,sep=""))`                            
+  `}else{`                            
+    `temp=Kick`                            
+  `}`                            
+  `# Print URL for debugging :`                            
+  `print(temp)`                                                        
+  `# Perform request :`                            
+  `request = request(temp)`                            
+  `resp = req_perform(request)`                            
+  `# Extract JSON :`                            
+  `res = resp_body_json(resp)`                                                        
+  `# Print infos : `                            
+  `print("for :")`                            
+  `print(res$href)`                                                                                    
+  `print("had :")`                            
+  `print(res$totalCount)`                            
+  `print("got :")`                            
+  `print(res$count)`                            
+
+  `# Print summary by types : `                            
+  `# - endpoint = 1 -> reports -> title`                            
+  `# - endpoint = 2 -> disasters -> name`                            
+  `# if(endpoint==1){`                            
+  `# print(unlist(lapply(res$data,function(x){x$fields$title})))`                            
+  `# }else if(endpoint==2){`                                                        
+  `# print(unlist(lapply(res$data,function(x){x$fields$name})))`                            
+  `# }`                                                        
+  `print(res_summary(res,field = endpoint,lim = limit))`                            
+  `return(res)`                            
+`}`                                                        
