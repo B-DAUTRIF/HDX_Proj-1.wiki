@@ -30,6 +30,54 @@ An *"endpoint"* must be chosen to define the type of documents to search in. *"p
 
 For more information on parameters, see [API documentation]("https://apidoc.rwlabs.org/parameters")
 
-### The client is composed of 3 functions :    
+### Client is composed of 3 functions :    
 
-**1st** one calls for the API url and defines the *"endpoint"* :
+**Make a REQUEST to the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT** : 
+
+Get to the API as URL : 
+
+`req = request("https://api.reliefweb.int/v1/")`
+
+Add ENDPOINT to URL : 
+
+`req = req_url_path_append(req, endpoints[var_endpoint])`
+
+As requested, add your APP_NAME (most useful for concatenation by the way) : 
+
+`req$url = paste0(req$url,"?appname=R_HDX_client_2")`
+
+## Function 
+
+`req_call <- function(var_endpoint){`
+
+  `endpoints = c(`
+
+    `"reports",`
+
+    `"disasters",`
+
+    `"countries",`
+
+    `"jobs",`
+
+    `"training",`
+
+    `"sources",`
+
+    `"blog",`
+
+    `"book",`
+
+    `"references"`
+
+  `)`
+
+  `req = request("https://api.reliefweb.int/v1/")`
+
+  `req = req_url_path_append(req, endpoints[var_endpoint])`
+
+  `req$url = paste0(req$url,"?appname=R_HDX_client_2")`  
+
+  `return(req)`
+
+`}`
