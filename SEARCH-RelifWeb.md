@@ -71,7 +71,7 @@ As requested, add your APP_NAME (most useful for concatenation by the way) :
   `return(req)`             
 `}`             
 
-### Summarizing results : 
+## Summarizing results : 
 
 Depending on END_POINTS, structure of results are different (eg. "title" for REPORTS while "name" for DISASTERS). This function summarizes results : 
 
@@ -94,7 +94,7 @@ Depending on END_POINTS, structure of results are different (eg. "title" for REP
 `print(res$data[i][[1]]$fields$",fields[field],")}",sep="")))`             
 `}`             
 
-### Get ARGUMENTS, perform the REQUEST and EXTRACT the JSON : 
+## Get ARGUMENTS, perform the REQUEST and EXTRACT the JSON : 
 
 Perform a request that covers multi-arguments and operators :                             
 `param_call_2 <- function(endpoint = 1, limit = NULL,field=NULL,value=NULL,operator=NULL){`                            
