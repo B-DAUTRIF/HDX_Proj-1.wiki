@@ -94,13 +94,13 @@ Depending on END_POINTS, structure of results are different (eg. "title" for REP
 
 Perform a request that covers multi-arguments and operators :
 
-`# Perform a request that covers multi-arguments and operators :`                            
+Perform a request that covers multi-arguments and operators :                             
 `param_call_2 <- function(endpoint = 1, limit = NULL,field=NULL,value=NULL,operator=NULL){`                            
                               
-  `# First call a request on the Relief Web aPI :`                            
+First call a request on the Relief Web aPI :                            
   `req = req_call(endpoint)`                            
                               
-  `# limit argument (if not given in arg. se limit in IF method) :`                            
+limit argument (if not given in arg. se limit in IF method) :                             
   `if (is.null(limit) == TRUE | is.numeric(limit) == TRUE) {`                            
     `limit1 <-`                            
       `ifelse(is.null(limit) == TRUE,`                            
@@ -112,7 +112,7 @@ Perform a request that covers multi-arguments and operators :
       `call. = FALSE`                            
     `)`                            
   `}`                            
-  `# In this version, VALUES and FIELDS are PAIRED : meaning it MUST be passed as TWO VECTORS of the same size (see example) :`                            
+In this version, VALUES and FIELDS are PAIRED : meaning it MUST be passed as TWO VECTORS of the same size (see example) :                             
   `values = c()`                            
   `for(i in seq(1,length(value))){`                            
     `if(!is.null(field[i])){`                            
@@ -122,14 +122,14 @@ Perform a request that covers multi-arguments and operators :
       `values = append(values, capture.output(cat("query[value]=",value[i],sep = "")))`                            
     `}`                            
   `}`                            
-  `# OPERATOR is to be given only once : `                            
+OPERATOR is to be given only once, thus a single variable :                             
   `if(!is.null(operator)){`                            
       `operator = capture.output(cat("query[operator]=",operator,sep = ""))`                            
   `}`                            
-  `# get the API-URL for Relief Web and ADD LIMIT :`                            
+get the API-URL for Relief Web and ADD LIMIT :                            
   `kickstart = paste0(req$url,limit1)`                            
-  `# Depending on args, ADD PARAMETERS to request :`                            
-  `# - each arg MUST be separated by a "&"`                            
+Depending on args, ADD PARAMETERS to request :                             
+ - each arg MUST be separated by a "&"                            
   `if(!is.null(values)){`                            
     `temp = capture.output(cat(values,sep = "&"))`                            
     `temp = capture.output(cat(temp,operator,sep = "&"))`                            
@@ -138,14 +138,14 @@ Perform a request that covers multi-arguments and operators :
   `}else{`                            
     `temp=Kick`                            
   `}`                            
-  `# Print URL for debugging :`                            
+Print URL for debugging :                             
   `print(temp)`                                                        
-  `# Perform request :`                            
+Perform request :                             
   `request = request(temp)`                            
   `resp = req_perform(request)`                            
-  `# Extract JSON :`                            
+Extract JSON :                             
   `res = resp_body_json(resp)`                                                        
-  `# Print infos : `                            
+Print infos :                             
   `print("for :")`                            
   `print(res$href)`                                                                                    
   `print("had :")`                            
@@ -153,9 +153,9 @@ Perform a request that covers multi-arguments and operators :
   `print("got :")`                            
   `print(res$count)`                            
 
-  `# Print summary by types : `                            
-  `# - endpoint = 1 -> reports -> title`                            
-  `# - endpoint = 2 -> disasters -> name`                            
+Print summary by types :                             
+- endpoint = 1 -> reports -> title                            
+- endpoint = 2 -> disasters -> name                            
   `# if(endpoint==1){`                            
   `# print(unlist(lapply(res$data,function(x){x$fields$title})))`                            
   `# }else if(endpoint==2){`                                                        
