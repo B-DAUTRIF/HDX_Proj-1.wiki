@@ -11,7 +11,4 @@ https://apidoc.rwlabs.org/
 
 ### [GDACS](https://www.gdacs.org/)      
 
-### **Internal Displacement Monitoring Center**       
-
-https://www.internal-displacement.org/
-
+### [Internal Displacement Monitoring Center](https://www.internal-displacement.org/)
