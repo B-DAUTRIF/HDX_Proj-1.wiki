@@ -30,13 +30,9 @@ URL of the reliefWeb API :
 
 `library("rjson")`
 
-## Parameters definition :
+## ENDPOINT definition :
 
-An *"endpoint"* must be chosen to define the type of documents to search in. *"parameters"* are given in two vectors : [FIELD] and [VALUE] of the same length.      
-
-For more information on parameters, see [API documentation]("https://apidoc.rwlabs.org/parameters")
-
-**Client is composed of 3 functions** for the 3 steps :               
+An *"endpoint"* must be chosen to define the type of documents to search in. *"parameters"* are given in two vectors : [FIELD] and [VALUE] of the same length. For more information on parameters, see [API documentation]("https://apidoc.rwlabs.org/parameters"). **Client is composed of 3 functions** for the 3 steps :               
 
 ### Make a REQUEST to the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT : 
 
