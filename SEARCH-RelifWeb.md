@@ -187,7 +187,7 @@ Return chosen item
   `return(item)`                              
 `}`                              
 
-## Functions
+## FUNCTIONS
 
 ### Function 1 
 
