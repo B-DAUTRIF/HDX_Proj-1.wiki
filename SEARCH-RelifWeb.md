@@ -57,18 +57,17 @@ To the ReliefWeb API specifying the TYPE of document corresponding to specific E
 Depending on END_POINTS, structure of results are different (eg. "title" for REPORTS while "name" for DISASTERS). This function summarizes results : 
 
 `res_summary <- function(res, field, lim = 100){`
-`# - input : { Resultat after JSon extract [res] ; The field to print in final list [field]}`
-`# - output : a list of fields from objects extracted by [res]`             
+- input : { Resultat after JSon extract [res] ; The field to print in final list [field]}                   
+- output : a list of fields from objects extracted by [res]             
 `fields = c(`             
-    `"title", # reports`             
-    `"name" # disasters`             
-    `# "countries",`             
-    `# "jobs",`             
-    `# "training",`             
-    `# "sources",`             
-    `# "blog",`             
-    `# "book",`             
-    `# "references"`             
+`    "title", # reports`             
+    `"name", # disasters`             
+    `"name", # "countries",`             
+    `"title", # "jobs",`             
+    `"title", # "training",`             
+    `"name", # "sources",`             
+    `"title", # "blog",`             
+    `"title" # "book",`             
   `)`             
 `eval(parse(text = paste("`             
 `for(i in seq(1,lim)){`             
