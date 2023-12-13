@@ -10,11 +10,11 @@ URL of the reliefWeb API :
 
 [ReliefWeb API](https://apidoc.rwlabs.org/)
 
-### Source code :            
+## Source code :            
 
 [R_Relief-web-API_client_2](https://github.com/Ben-zie/HDX_Proj-1/blob/main/R_Relief-web-API_client_2.Rmd)
 
-### Packages installation
+## Packages installation
 
 `install.packages("httr2")`
 
@@ -28,13 +28,13 @@ URL of the reliefWeb API :
 
 `library("rjson")`
 
-### Variables definition :
+## Parameters definition :
 
 An *"endpoint"* must be chosen to define the type of documents to search in. *"parameters"* are given in two vectors : [FIELD] and [VALUE] of the same length.      
 
 For more information on parameters, see [API documentation]("https://apidoc.rwlabs.org/parameters")
 
-### Client is composed of 3 functions :    
+**Client is composed of 3 functions** for the 3 steps :               
 
 ### Make a REQUEST to the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT : 
 
@@ -50,7 +50,7 @@ As requested, add your APP_NAME (most useful for concatenation by the way) :
 
 `req$url = paste0(req$url,"?appname=R_HDX_client_2")`
 
-### Function 
+## Function 
 
 `req_call <- function(var_endpoint){`             
   `endpoints = c(`             
