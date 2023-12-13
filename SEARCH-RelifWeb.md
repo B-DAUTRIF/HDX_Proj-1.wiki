@@ -199,6 +199,6 @@ Invite to choose :
     `))`                              
     `browseURL(url = web_page_url)`                              
   `}`                              
-                                
+Return chosen item                                
   `return(item)`                              
 `}`                              
