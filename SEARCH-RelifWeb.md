@@ -100,7 +100,8 @@ Perform a request that covers multi-arguments and operators :
 First call a request on the Relief Web aPI :                            
   `req = req_call(endpoint)`                            
                               
-limit argument (if not given in arg. se limit in IF method) :                             
+Then construct URL for arguments : 
+- limit argument (if not given in arg. see limit in IF method) :                             
   `if (is.null(limit) == TRUE | is.numeric(limit) == TRUE) {`                            
     `limit1 <-`                            
       `ifelse(is.null(limit) == TRUE,`                            
@@ -112,7 +113,7 @@ limit argument (if not given in arg. se limit in IF method) :
       `call. = FALSE`                            
     `)`                            
   `}`                            
-In this version, VALUES and FIELDS are PAIRED : meaning it MUST be passed as TWO VECTORS of the same size (see example) :                             
+- **In this version, VALUES and FIELDS are PAIRED : meaning it MUST be passed as TWO VECTORS of the same size (see example) :**                             
   `values = c()`                            
   `for(i in seq(1,length(value))){`                            
     `if(!is.null(field[i])){`                            
@@ -122,13 +123,13 @@ In this version, VALUES and FIELDS are PAIRED : meaning it MUST be passed as TWO
       `values = append(values, capture.output(cat("query[value]=",value[i],sep = "")))`                            
     `}`                            
   `}`                            
-OPERATOR is to be given only once, thus a single variable :                             
+- OPERATOR is to be given only once, thus a single variable :                             
   `if(!is.null(operator)){`                            
       `operator = capture.output(cat("query[operator]=",operator,sep = ""))`                            
   `}`                            
-get the API-URL for Relief Web and ADD LIMIT :                            
+- Get the API-URL for Relief Web and ADD LIMIT :                            
   `kickstart = paste0(req$url,limit1)`                            
-Depending on args, ADD PARAMETERS to request :                             
+- Depending on args, ADD PARAMETERS to request :                             
  - each arg MUST be separated by a "&"                            
   `if(!is.null(values)){`                            
     `temp = capture.output(cat(values,sep = "&"))`                            
@@ -138,12 +139,12 @@ Depending on args, ADD PARAMETERS to request :
   `}else{`                            
     `temp=Kick`                            
   `}`                            
-Print URL for debugging :                             
+- Print URL for debugging :                             
   `print(temp)`                                                        
-Perform request :                             
+- Perform request :                             
   `request = request(temp)`                            
   `resp = req_perform(request)`                            
-Extract JSON :                             
+**Extract JSON** :                             
   `res = resp_body_json(resp)`                                                        
 Print infos :                             
   `print("for :")`                            
