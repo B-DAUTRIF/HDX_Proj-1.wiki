@@ -5,13 +5,11 @@
 
 [Common Operationnal Datasets](https://cod.unocha.org/)
 
-### GDACS      
-
-https://www.gdacs.org/
-
 ### **[Relief Web](https://reliefweb.int/) API online documentation** 
 
 https://apidoc.rwlabs.org/       
+
+### [GDACS](https://www.gdacs.org/)      
 
 ### **Internal Displacement Monitoring Center**       
 
