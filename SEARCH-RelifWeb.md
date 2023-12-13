@@ -127,10 +127,10 @@ Then construct URL for arguments :
   `if(!is.null(operator)){`                            
       `operator = capture.output(cat("query[operator]=",operator,sep = ""))`                            
   `}`                            
-- Get the API-URL for Relief Web and ADD LIMIT :                            
+Get the API-URL for Relief Web and ADD LIMIT :                            
   `kickstart = paste0(req$url,limit1)`                            
 Depending on args, ADD PARAMETERS to request :                             
- - each arg MUST be separated by a "&"                            
+each arg MUST be separated by a "&"                            
   `if(!is.null(values)){`                            
     `temp = capture.output(cat(values,sep = "&"))`                            
     `temp = capture.output(cat(temp,operator,sep = "&"))`                            
@@ -139,9 +139,9 @@ Depending on args, ADD PARAMETERS to request :
   `}else{`                            
     `temp=Kick`                            
   `}`                            
-- Print URL for debugging :                             
+Print URL for debugging :                             
   `print(temp)`                                                        
-- Perform request :                             
+Perform request :                             
   `request = request(temp)`                            
   `resp = req_perform(request)`                            
 **Extract JSON** :                             
