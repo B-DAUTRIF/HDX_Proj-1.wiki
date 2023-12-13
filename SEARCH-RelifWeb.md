@@ -34,7 +34,7 @@ URL of the reliefWeb API :
 
 An *"endpoint"* must be chosen to define the type of documents to search in. *"parameters"* are given in two vectors : [FIELD] and [VALUE] of the same length. For more information on parameters, see [API documentation]("https://apidoc.rwlabs.org/parameters"). **Client is composed of 3 functions** for the 3 steps :               
 
-### Make a REQUEST to the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT : 
+## Make a REQUEST to the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT : 
 
 Get to the API as URL : 
 
@@ -160,4 +160,45 @@ Print URL for debugging :
 - endpoint = 2 -> disasters -> name                                                                               
   `print(res_summary(res,field = endpoint,lim = limit))`                            
   `return(res)`                            
-`}`                                                        
+`}`
+         
+## Get items on results, visit Web-Page, download
+
+This function is a "last step" function, that gives choice in results and exposes links to Web-Pages : 
+
+`GRAB_SEARCH = function(res) {`                                        
+
+Takes a result pool to print a summary (in the "title" or "name" depending on type :
+
+`  title_list = lapply(res$data, function(x) {`                                        
+`    print(x$fields)`                                        
+`  })`                                        
+
+Print the list as a summary to choose items :
+`  print(title_list)`                           
+             
+Invite to choose :                              
+- specific resource :                              
+`  y = as.numeric(readline("Choose ressource to view on web : \n"))`                              
+
+- specific field (see.....) :                              
+`  field = readline("Choose a field to view : \n")`                              
+
+- optional link to the web-page
+`  web_page = readline("Do you want to open web-page (Y/N) : \n")`                              
+                                
+  `item = eval(parse(text = paste0("res$data[[", y, "]]$", field)))`                              
+                                
+  `if (web_page == "Y" |`                              
+      `web_page == "y") {`                              
+    `web_page_url = capture.output(cat(`                              
+      `"http://reliefweb.int/taxonomy/term/",`                              
+      `res$data[[y]]$id,`                              
+      `sep =`                              
+        `""`                              
+    `))`                              
+    `browseURL(url = web_page_url)`                              
+  `}`                              
+                                
+  `return(item)`                              
+`}`                              
