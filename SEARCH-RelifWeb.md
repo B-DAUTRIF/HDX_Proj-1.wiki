@@ -10,7 +10,7 @@ URL of the reliefWeb API :
 
 [ReliefWeb API](https://apidoc.rwlabs.org/)
 
-## Source code :            
+## Source code           
 
 [R_Relief-web-API_client_2](https://github.com/Ben-zie/HDX_Proj-1/blob/main/R_Relief-web-API_client_2.Rmd)
 
@@ -30,7 +30,7 @@ URL of the reliefWeb API :
 
 `library("rjson")`
 
-## 1. ENDPOINT definition :
+## 1. ENDPOINT definition
 
 An *"endpoint"* must be chosen to define the type of documents to search in. *"parameters"* are given in two vectors : [FIELD] and [VALUE] of the same length. For more information on parameters, see [API documentation]("https://apidoc.rwlabs.org/parameters"). **Client is composed of 3 functions** for the 3 steps :               
 
@@ -52,7 +52,7 @@ To the ReliefWeb API specifying the TYPE of document corresponding to specific E
 
 
 
-## 2. Summarizing results : 
+## 2. Summarizing results 
 
 Depending on END_POINTS, structure of results are different (eg. "title" for REPORTS while "name" for DISASTERS). This function summarizes results : 
 
@@ -75,7 +75,7 @@ Depending on END_POINTS, structure of results are different (eg. "title" for REP
 `print(res$data[i][[1]]$fields$",fields[field],")}",sep="")))`             
 `}`             
 
-## 3. Get ARGUMENTS, perform the REQUEST and EXTRACT the JSON : 
+## 3. Treat REQUEST 
 
 Perform a request that covers multi-arguments and operators :                             
 `param_call_2 <- function(endpoint = 1, limit = NULL,field=NULL,value=NULL,operator=NULL){`                            
@@ -126,12 +126,12 @@ each arg MUST be separated by a "&"
   `}`                            
 Print URL for debugging :                             
   `print(temp)`                                                        
-### Perform request :                             
+### Perform request                                    
   `request = request(temp)`                            
   `resp = req_perform(request)`                            
-### **Extract JSON** :                             
+### **Extract JSON**                              
   `res = resp_body_json(resp)`                                                        
-### Print infos :                             
+### Print infos                              
   `print("for :")`                            
   `print(res$href)`                                                                                    
   `print("had :")`                            
@@ -139,7 +139,7 @@ Print URL for debugging :
   `print("got :")`                            
   `print(res$count)`                            
 
-## Print summary by types :                             
+## Print summary by types                              
 - endpoint = 1 -> reports -> title                            
 - endpoint = 2 -> disasters -> name                                                                               
   `print(res_summary(res,field = endpoint,lim = limit))`                            
@@ -228,7 +228,7 @@ Return chosen item
 `print(res$data[i][[1]]$fields$",fields[field],")}",sep="")))`                                                      
 `}`                                                      
 
-### Function 3 :                                                                                    
+### Function 3                                                                                     
                                                                                    
 `param_call_2 <- function(endpoint = 1, limit = NULL,field=NULL,value=NULL,date.start=NULL,date.end=NULL,operator=NULL){`                                                                                   
                                                                                      
