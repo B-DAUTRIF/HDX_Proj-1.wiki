@@ -34,40 +34,23 @@ URL of the reliefWeb API :
 
 An *"endpoint"* must be chosen to define the type of documents to search in. *"parameters"* are given in two vectors : [FIELD] and [VALUE] of the same length. For more information on parameters, see [API documentation]("https://apidoc.rwlabs.org/parameters"). **Client is composed of 3 functions** for the 3 steps :               
 
-## Make a REQUEST to the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT : 
+## Make a REQUEST 
 
-Get to the API as URL : 
+To the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT : 
+
+- Get to the API as URL : 
 
 `req = request("https://api.reliefweb.int/v1/")`
 
-Add ENDPOINT to URL : 
+- Add ENDPOINT to URL : 
 
 `req = req_url_path_append(req, endpoints[var_endpoint])`
 
-As requested, add your APP_NAME (most useful for concatenation by the way) : 
+- As requested, add your APP_NAME (most useful for concatenation by the way) : 
 
 `req$url = paste0(req$url,"?appname=R_HDX_client_2")`
 
-### Function 
 
-`req_call <- function(var_endpoint){`             
-  `endpoints = c(`             
-    `"reports",`             
-    `"disasters",`             
-    `"countries",`             
-    `"jobs",`             
-    `"training",`             
-    `"sources",`             
-    `"blog",`             
-    `"book",`                          
-    `"references"`             
-  `)`             
-  `req = request("https://api.reliefweb.int/v1/")`             
-  `req = req_url_path_append(req, endpoints[var_endpoint])`             
-  `req$url = paste0(req$url,"?appname=R_HDX_client_2")`             
-               
-  `return(req)`             
-`}`             
 
 ## Summarizing results : 
 
@@ -126,8 +109,9 @@ Then construct URL for arguments :
 - OPERATOR is to be given only once, thus a single variable :                             
   `if(!is.null(operator)){`                            
       `operator = capture.output(cat("query[operator]=",operator,sep = ""))`                            
-  `}`                          
-### Make URL 
+  `}`         
+                 
+## Make URL 
 Get the API-URL for Relief Web and ADD LIMIT :                            
   `kickstart = paste0(req$url,limit1)`                            
 Depending on args, ADD PARAMETERS to request :                             
@@ -155,14 +139,76 @@ Print URL for debugging :
   `print("got :")`                            
   `print(res$count)`                            
 
-### Print summary by types :                             
+## Print summary by types :                             
 - endpoint = 1 -> reports -> title                            
 - endpoint = 2 -> disasters -> name                                                                               
   `print(res_summary(res,field = endpoint,lim = limit))`                            
   `return(res)`                            
-`}`
-         
-### Function                                                                                    
+`}`         
+
+## Get items on results, visit Web-Page, download
+
+This function is a "last step" function, that gives choice in results and exposes links to Web-Pages : 
+
+`GRAB_SEARCH = function(res) {`                                        
+
+Takes a result pool to print a summary (in the "title" or "name" depending on type :
+
+`  title_list = lapply(res$data, function(x) {`                                        
+`    print(x$fields)`                                        
+`  })`                                        
+
+Print the list as a summary to choose items :
+`  print(title_list)`                           
+             
+Invite to choose :                              
+- specific resource :                              
+`  y = as.numeric(readline("Choose ressource to view on web : \n"))`                              
+
+- specific field (see.....) :                              
+`  field = readline("Choose a field to view : \n")`                              
+
+- optional link to the web-page
+`  web_page = readline("Do you want to open web-page (Y/N) : \n")`                              
+                                
+  `item = eval(parse(text = paste0("res$data[[", y, "]]$", field)))`                              
+                                
+  `if (web_page == "Y" |`                              
+      `web_page == "y") {`                              
+    `web_page_url = capture.output(cat(`                              
+      `"http://reliefweb.int/taxonomy/term/",`                              
+      `res$data[[y]]$id,`                              
+      `sep =`                              
+        `""`                              
+    `))`                              
+    `browseURL(url = web_page_url)`                              
+  `}`                              
+Return chosen item                                
+  `return(item)`                              
+`}`                              
+
+### Function 1 :
+
+`req_call <- function(var_endpoint){`             
+  `endpoints = c(`             
+    `"reports",`             
+    `"disasters",`             
+    `"countries",`             
+    `"jobs",`             
+    `"training",`             
+    `"sources",`             
+    `"blog",`             
+    `"book",`                          
+    `"references"`             
+  `)`             
+  `req = request("https://api.reliefweb.int/v1/")`             
+  `req = req_url_path_append(req, endpoints[var_endpoint])`             
+  `req$url = paste0(req$url,"?appname=R_HDX_client_2")`             
+               
+  `return(req)`             
+`}`             
+
+### Function 2                                                                                   
                                                                                    
 `param_call_2 <- function(endpoint = 1, limit = NULL,field=NULL,value=NULL,date.start=NULL,date.end=NULL,operator=NULL){`                                                                                   
                                                                                      
@@ -256,48 +302,7 @@ Print URL for debugging :
   `return(res)`                                                                                   
 `}`                                                                                   
 
-## Get items on results, visit Web-Page, download
-
-This function is a "last step" function, that gives choice in results and exposes links to Web-Pages : 
-
-`GRAB_SEARCH = function(res) {`                                        
-
-Takes a result pool to print a summary (in the "title" or "name" depending on type :
-
-`  title_list = lapply(res$data, function(x) {`                                        
-`    print(x$fields)`                                        
-`  })`                                        
-
-Print the list as a summary to choose items :
-`  print(title_list)`                           
-             
-Invite to choose :                              
-- specific resource :                              
-`  y = as.numeric(readline("Choose ressource to view on web : \n"))`                              
-
-- specific field (see.....) :                              
-`  field = readline("Choose a field to view : \n")`                              
-
-- optional link to the web-page
-`  web_page = readline("Do you want to open web-page (Y/N) : \n")`                              
-                                
-  `item = eval(parse(text = paste0("res$data[[", y, "]]$", field)))`                              
-                                
-  `if (web_page == "Y" |`                              
-      `web_page == "y") {`                              
-    `web_page_url = capture.output(cat(`                              
-      `"http://reliefweb.int/taxonomy/term/",`                              
-      `res$data[[y]]$id,`                              
-      `sep =`                              
-        `""`                              
-    `))`                              
-    `browseURL(url = web_page_url)`                              
-  `}`                              
-Return chosen item                                
-  `return(item)`                              
-`}`                              
-
-### Function 
+### Function 3
 
 `GRAB_SEARCH = function(res) {`                                                                        
   `title_list = lapply(res$data, function(x) {`                                                                        
@@ -320,3 +325,4 @@ Return chosen item
   `}`                                                                        
   `return(item)`                                                                        
 `}`                                                                        
+
