@@ -32,7 +32,7 @@ For more information on parameters, see [API documentation]("https://apidoc.rwla
 
 ### Client is composed of 3 functions :    
 
-**Make a REQUEST to the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT** : 
+###Make a REQUEST to the ReliefWeb API specifying the TYPE of document corresponding to specific ENDPOINT : 
 
 Get to the API as URL : 
 
@@ -46,7 +46,7 @@ As requested, add your APP_NAME (most useful for concatenation by the way) :
 
 `req$url = paste0(req$url,"?appname=R_HDX_client_2")`
 
-## Function 
+### Function 
 
 `req_call <- function(var_endpoint){`             
   `endpoints = c(`             
@@ -66,3 +66,27 @@ As requested, add your APP_NAME (most useful for concatenation by the way) :
                
   `return(req)`             
 `}`             
+
+### Summarizing results : 
+
+Depending on END_POINTS, structure of results are different (eg. "title" for REPORTS while "name" for DISASTERS). This function summarizes results : 
+
+`res_summary <- function(res, field, lim = 100){`
+`# - input : { Resultat after JSon extract [res] ; The field to print in final list [field]}`
+`# - output : a list of fields from objects extracted by [res]`             
+`fields = c(`             
+    `"title", # reports`             
+    `"name" # disasters`             
+    `# "countries",`             
+    `# "jobs",`             
+    `# "training",`             
+    `# "sources",`             
+    `# "blog",`             
+    `# "book",`             
+    `# "references"`             
+  `)`             
+`eval(parse(text = paste("`             
+`for(i in seq(1,lim)){`             
+`print(res$data[i][[1]]$fields$",fields[field],")}",sep="")))`             
+`}`             
+
