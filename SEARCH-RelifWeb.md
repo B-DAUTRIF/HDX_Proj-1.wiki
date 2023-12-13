@@ -162,6 +162,100 @@ Print URL for debugging :
   `return(res)`                            
 `}`
          
+### Function                                                                                    
+                                                                                   
+`param_call_2 <- function(endpoint = 1, limit = NULL,field=NULL,value=NULL,date.start=NULL,date.end=NULL,operator=NULL){`                                                                                   
+                                                                                     
+  `req = req_call(endpoint)`                                                                                   
+                                                                                     
+  `if (is.null(limit) == TRUE | is.numeric(limit) == TRUE) {`                                                                                   
+    `limit1 <-`                                                                                   
+      `ifelse(is.null(limit) == TRUE,`                                                                                   
+             `"&limit=100",`                                                                                   
+             `paste0("&limit=", limit))`                                                                                   
+  `} else{`                                                                                   
+    `stop(`                                                                                   
+      `"The argument 'limit' requires a NULL or numeric value.",`                                                                                   
+      `call. = FALSE`                                                                                   
+    `)`                                                                                   
+  `}`                                                                                   
+                                                                                   
+  `values = c()`                                                                                   
+  `for(i in seq(1,length(value))){`                                                                                   
+    `if(!is.null(field[i])){`                                                                                   
+      `values = append(values, capture.output(cat("query[fields][]=",field[i],sep = "")))`                                                                                   
+    `}`                                                                                   
+    `if(!is.null(value[i])){`                                                                                   
+      `values = append(values, capture.output(cat("query[value]=",value[i],sep = "")))`                                                                                   
+    `}`                                                                                   
+  `}`                                                                                   
+                                                                                   
+  `if(!is.null(operator)){`                                                                                   
+      `operator = capture.output(cat("query[operator]=",operator,sep = ""))`                                                                                   
+  `}`                                                                                   
+                                                                                     
+  `if (is.null(date.start) == TRUE |`                                                                                   
+      `is.character(date.start) == TRUE) {`                                                                                   
+    `date.start1 <- ifelse(`                                                                                   
+      `is.null(date.start) == TRUE,`                                                                                   
+      `"",`                                                                                   
+      `paste0(`                                                                                   
+        `"&filter[field]=date&filter[value][from]=",`                                                                                   
+        `date.start,`                                                                                   
+        `"T00:00:00%2B00:00"`                                                                                   
+      `)`                                                                                   
+    `)`                                                                                   
+  `} else{`                                                                                   
+    `stop(`                                                                                   
+      `"The argument 'date.start' must be set to NULL (no restriction on sample start date) or`                                                                                   
+                                `requires a character string in the format 'yyyy-mm-dd'.",`                                                                                   
+      `call. = FALSE`                                                                                   
+    `)`                                                                                   
+  `}`                                                                                   
+                                                                                     
+  `if (is.null(date.end) == TRUE | is.character(date.end) == TRUE) {`                                                                                   
+    `date.end1 <- ifelse(`                                                                                   
+      `is.null(date.end) == TRUE,`                                                                                   
+      `"",`                                                                                   
+      `paste0(`                                                                                   
+        `"&filter[field]=date&filter[value][to]=",`                                                                                   
+        `date.end,`                                                                                   
+        `"T00:00:00%2B00:00"`                                                                                   
+      `)`                                                                                   
+    `)`                                                                                   
+  `} else{`                                                                                   
+    `stop(`                                                                                   
+      `"The argument 'date.end' must be set to NULL (no restriction on sample end date) or`                                                                                   
+                              `requires a character string in the format 'yyyy-mm-dd'.",`                                                                                   
+      `call. = FALSE`                                                                                   
+    `)`                                                                                   
+  `}`                                                                                   
+  `print(date.end1)`                                                                                   
+  `kickstart = paste0(req$url,limit1)`                                                                                   
+  `kickstart = paste0(kickstart,date.start1)`                                                                                   
+  `kickstart = paste0(kickstart,date.end1)`                                                                                   
+  `if(!is.null(values)){`                                                                                   
+    `temp = capture.output(cat(values,sep = "&"))`                                                                                   
+    `temp = capture.output(cat(temp,operator,sep = "&"))`                                                                                   
+    `temp = capture.output(cat("&",temp,sep = ""))`                                                                                   
+    `temp = capture.output(cat(kickstart,temp,sep=""))`                                                                                   
+  `}else{`                                                                                   
+    `temp=Kick`                                                                                   
+  `}`                                                                                   
+  `print(temp)`                                                                                   
+  `request = request(temp)`                                                                                   
+  `resp = req_perform(request)`                                                                                   
+  `res = resp_body_json(resp)`                                                                                   
+  `print("for :")`                                                                                   
+  `print(res$href)`                                                                                   
+  `print("had :")`                                                                                   
+  `print(res$totalCount)`                                                                                   
+  `print("got :")`                                                                                   
+  `print(res$count)`                                                                                   
+  `print(res_summary(res,field = endpoint,lim = limit))`                                                                                   
+  `return(res)`                                                                                   
+`}`                                                                                   
+
 ## Get items on results, visit Web-Page, download
 
 This function is a "last step" function, that gives choice in results and exposes links to Web-Pages : 
