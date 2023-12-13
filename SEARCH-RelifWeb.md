@@ -22,9 +22,11 @@ URL of the reliefWeb API :
 
 `Load the package required to http protocole management.`
 
+### Load the package required to use HTTP protocol
+
 `library("httr2")`
 
-### Load the package required to read JSON files.
+### Load the package required to read JSON files
 
 `library("rjson")`
 
