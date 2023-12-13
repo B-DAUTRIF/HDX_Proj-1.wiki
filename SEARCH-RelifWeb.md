@@ -50,7 +50,7 @@ As requested, add your APP_NAME (most useful for concatenation by the way) :
 
 `req$url = paste0(req$url,"?appname=R_HDX_client_2")`
 
-## Function 
+### Function 
 
 `req_call <- function(var_endpoint){`             
   `endpoints = c(`             
