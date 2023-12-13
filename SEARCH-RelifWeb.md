@@ -155,12 +155,7 @@ Print infos :
 
 Print summary by types :                             
 - endpoint = 1 -> reports -> title                            
-- endpoint = 2 -> disasters -> name                            
-  `# if(endpoint==1){`                            
-  `# print(unlist(lapply(res$data,function(x){x$fields$title})))`                            
-  `# }else if(endpoint==2){`                                                        
-  `# print(unlist(lapply(res$data,function(x){x$fields$name})))`                            
-  `# }`                                                        
+- endpoint = 2 -> disasters -> name                                                                               
   `print(res_summary(res,field = endpoint,lim = limit))`                            
   `return(res)`                            
 `}`                                                        
