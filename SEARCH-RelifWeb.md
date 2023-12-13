@@ -62,12 +62,12 @@ Depending on END_POINTS, structure of results are different (eg. "title" for REP
 `fields = c(`             
 `    "title", # reports`             
     `"name", # disasters`             
-    `"name", # "countries",`             
-    `"title", # "jobs",`             
-    `"title", # "training",`             
-    `"name", # "sources",`             
-    `"title", # "blog",`             
-    `"title" # "book",`             
+    `"name", # "countries"`             
+    `"title", # "jobs"`             
+    `"title", # "training"`             
+    `"name", # "sources"`             
+    `"title", # "blog"`             
+    `"title" # "book"`             
   `)`             
 `eval(parse(text = paste("`             
 `for(i in seq(1,lim)){`             
