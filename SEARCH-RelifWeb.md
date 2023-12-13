@@ -48,36 +48,35 @@ As requested, add your APP_NAME (most useful for concatenation by the way) :
 
 ## Function 
 
-`req_call <- function(var_endpoint){`
+`req_call <- function(var_endpoint){
+  endpoints = c(
 
-  `endpoints = c(`
+    "reports",
 
-    `"reports",`
+    "disasters",
 
-    `"disasters",`
+    "countries",
 
-    `"countries",`
+    "jobs",
 
-    `"jobs",`
+    "training",
 
-    `"training",`
+    "sources",
 
-    `"sources",`
+    "blog",
 
-    `"blog",`
+    "book",
 
-    `"book",`
+    "references"
 
-    `"references"`
+  )
 
-  `)`
+  req = request("https://api.reliefweb.int/v1/")
 
-  `req = request("https://api.reliefweb.int/v1/")`
+  req = req_url_path_append(req, endpoints[var_endpoint])
 
-  `req = req_url_path_append(req, endpoints[var_endpoint])`
+  req$url = paste0(req$url,"?appname=R_HDX_client_2")
+  
+  return(req)
 
-  `req$url = paste0(req$url,"?appname=R_HDX_client_2")`  
-
-  `return(req)`
-
-`}`
+}`
