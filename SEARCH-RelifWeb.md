@@ -187,6 +187,8 @@ Return chosen item
   `return(item)`                              
 `}`                              
 
+## Functions
+
 ### Function 1 
 
 `req_call <- function(var_endpoint){`             
