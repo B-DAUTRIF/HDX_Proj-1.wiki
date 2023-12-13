@@ -129,7 +129,7 @@ Then construct URL for arguments :
   `}`                            
 - Get the API-URL for Relief Web and ADD LIMIT :                            
   `kickstart = paste0(req$url,limit1)`                            
-- Depending on args, ADD PARAMETERS to request :                             
+Depending on args, ADD PARAMETERS to request :                             
  - each arg MUST be separated by a "&"                            
   `if(!is.null(values)){`                            
     `temp = capture.output(cat(values,sep = "&"))`                            
