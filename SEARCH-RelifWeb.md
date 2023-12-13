@@ -10,17 +10,17 @@ URL of the reliefWeb API :
 
 [ReliefWeb API](https://apidoc.rwlabs.org/)
 
-`# Packages installation `
+## Packages installation
 
-`# install.packages("httr2")`
+`install.packages("httr2")`
 
-`# install.packages("rjson")`
+`install.packages("rjson")`
 
-`# Load the package required to http protocole management.`
+`Load the package required to http protocole management.`
 
 `library("httr2")`
 
-`# Load the package required to read JSON files.`
+## Load the package required to read JSON files.
 
 `library("rjson")`
 
