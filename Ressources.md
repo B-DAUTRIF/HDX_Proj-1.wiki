@@ -5,12 +5,11 @@
 
 [Common Operationnal Datasets](https://cod.unocha.org/)
 
-- Nomenclature :    
-https://cod.unocha.org/
+- [Nomenclature](https://cod.unocha.org/) 
 
 ### **[Relief Web](https://reliefweb.int/) API online documentation** 
 
-https://apidoc.rwlabs.org/       
+[API](https://apidoc.rwlabs.org/)       
 
 ### Others : 
 
@@ -22,38 +21,35 @@ https://apidoc.rwlabs.org/
 
 ## Clients                    
 
-###  **The HDX "ressources for developpers" page**    
-https://data.humdata.org/faqs/devs
+### [HDX resources for developers](https://data.humdata.org/faqs/devs)
 
-### HXL       
-*Client*       
-https://proxy.hxlstandard.org/data/source        
-*web site*       
-https://hxlstandard.org/       
+### HXL             
+
+[CLIENT](https://proxy.hxlstandard.org/data/source)        
+
+[Web Site](https://hxlstandard.org/)       
 
 ### **R client package for HDX-API**       
-*Source code*    
-https://gitlab.com/dickoa/rhdx/     
-*Quick tutorial*       
-https://dickoa.gitlab.io/rhdx/index.html      
-*Humanitarian-user-groupe*      
-https://humanitarian-user-group.github.io/post/rhdx_demo/          
+
+[Source Code](https://gitlab.com/dickoa/rhdx/)     
+
+[Quick Tutorial](https://dickoa.gitlab.io/rhdx/index.html)      
+     
+[Humanitarian User Group](https://humanitarian-user-group.github.io/post/rhdx_demo/)          
 
 ### **Python client package for HDX-API**      
-*Main documentation*     
-https://hdx-python-api.readthedocs.io/en/latest/     
-*HDX Python Utilities*       
-https://hdx-python-utilities.readthedocs.io/en/latest/      
-*Repository of the package*       
-https://pypi.org/project/hdx-python-api/                       
+   
+[Main Documentation](https://hdx-python-api.readthedocs.io/en/latest/)     
 
+[HDX Python Utilities](https://hdx-python-utilities.readthedocs.io/en/latest/)      
+
+[Repository of the package](https://pypi.org/project/hdx-python-api/)                       
  
-### **DisasteR api : ReliefWeb for R**            
-https://rdrr.io/cran/disastr.api/                 
+### [DisasteR api ](https://rdrr.io/cran/disastr.api/) : ReliefWeb for R          
+                 
 
 ## Project Work     
-JIPS Essential Toolkit :       
-https://jet.jips.org/
+[JIPS Essential Toolkit ](https://jet.jips.org/)
 
 ## Coordination sites :     
 OCHA    
