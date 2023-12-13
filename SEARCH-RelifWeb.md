@@ -215,12 +215,12 @@ Return chosen item
 `fields = c(`                                                      
     `"title", # reports`                                                      
     `"name", # disasters`                                                      
-    `"name", # "countries",`                                                      
-    `"title", # "jobs",`                                                      
-    `"title", # "training",`                                                      
-    `"name", # "sources",`                                                      
-    `"title", # "blog",`                                                      
-    `"title" # "book",`                                                      
+    `"name", # "countries"`                                                      
+    `"title", # "jobs"`                                                      
+    `"title", # "training"`                                                      
+    `"name", # "sources"`                                                      
+    `"title", # "blog"`                                                      
+    `"title" # "book"`                                                      
   `)`                                                      
 `eval(parse(text = paste("`                                                      
 `for(i in seq(1,lim)){`                                                      
