@@ -10,6 +10,10 @@ URL of the reliefWeb API :
 
 [ReliefWeb API](https://apidoc.rwlabs.org/)
 
+### Source code :            
+
+[R_Relief-web-API_client_2](https://github.com/Ben-zie/HDX_Proj-1/blob/main/R_Relief-web-API_client_2.Rmd)
+
 ### Packages installation
 
 `install.packages("httr2")`
