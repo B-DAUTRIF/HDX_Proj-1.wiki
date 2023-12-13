@@ -111,7 +111,7 @@ Then construct URL for arguments :
       `operator = capture.output(cat("query[operator]=",operator,sep = ""))`                            
   `}`         
                  
-## Make URL 
+### Make URL 
 Get the API-URL for Relief Web and ADD LIMIT :                            
   `kickstart = paste0(req$url,limit1)`                            
 Depending on args, ADD PARAMETERS to request :                             
