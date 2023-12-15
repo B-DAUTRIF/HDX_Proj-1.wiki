@@ -19,10 +19,12 @@
 
 # Tools and nomenclatures
 
-## Clients                    
+## Clients implementation                   
 
 ### HDX            
 [resources for developers](https://data.humdata.org/faqs/devs)
+
+Link to the API resource for Humanitarian Data eXchange. See *HXL* for online emulator : 
 
 **HXL**             
 
@@ -31,6 +33,8 @@
 - [Web Site](https://hxlstandard.org/)       
 
 ### **R client package for HDX-API**       
+
+HDX_Proj relies mainly on existing clients, see though :   
 
 - [Source Code](https://gitlab.com/dickoa/rhdx/)     
 
@@ -48,6 +52,7 @@
  
 ### [DisasteR api ](https://rdrr.io/cran/disastr.api/) : ReliefWeb for R          
                  
+No longer disponible on CRAN, the code of this wrapper is base for request parametrization in HDX_Proj. See code on [RDRR](https://rdrr.io/cran/disastr.api/man/disastr.api.html)
 
 ## Project Work     
 [JIPS Essential Toolkit ](https://jet.jips.org/)
