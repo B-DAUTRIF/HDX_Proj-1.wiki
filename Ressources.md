@@ -17,9 +17,7 @@
 
 - [Internal Displacement Monitoring Center](https://www.internal-displacement.org/)
 
-# Tools and nomenclatures
-
-## Clients implementation                   
+# Clients implementation                   
 
 ### HDX            
 [resources for developers](https://data.humdata.org/faqs/devs)
