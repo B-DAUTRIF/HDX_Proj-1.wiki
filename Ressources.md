@@ -52,10 +52,10 @@ HDX_Proj relies mainly on existing clients, see though :
                  
 No longer disponible on CRAN, the code of this wrapper is base for request parametrization in HDX_Proj. See code on [RDRR](https://rdrr.io/cran/disastr.api/man/disastr.api.html)
 
-## Project Work     
+# Project Work     
 [JIPS Essential Toolkit ](https://jet.jips.org/)
 
-## Coordination sites :     
+# Coordination sites :     
 [OCHA](https://www.humanitarianresponse.info/)    
   
 [Reliefweb](https://response.reliefweb.int/)
