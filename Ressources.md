@@ -21,9 +21,10 @@
 
 ## Clients                    
 
-### [HDX resources for developers](https://data.humdata.org/faqs/devs)
+### HDX            
+[resources for developers](https://data.humdata.org/faqs/devs)
 
-### HXL             
+**HXL**             
 
 - [CLIENT](https://proxy.hxlstandard.org/data/source)        
 
