@@ -53,9 +53,8 @@ To query the HDX database, HDX-R client provides the *search_datasets* function 
 
 Example : 
 
-`Keyword = "ebola"`
-
-`res = search_datasets("keyword")`
+`Keyword = "ebola"`                                            
+`res = search_datasets("keyword")`                                               
 
 Multiple "keywords" are possible with *space* separator (syntax : "word_1 word_2 ... word_n")
 
@@ -64,7 +63,22 @@ Multiple "keywords" are possible with *space* separator (syntax : "word_1 word_2
 Once the search arguments are passed to the HDX API, a set of results is returned : shaped as a list of special *HDX-dataset* objects. Each *dataset*
 containing DATEs (from / to) and TAGs, it is possible to perform a more specific search in the very results of the first query. *HDX-Proj* contains several functions that permit step by step selection with menus and keyboard entries :
 
-## Search in results by tag-names
+## Search in results by **dates**
+
+First extract dates from datasets and present them as a table : 
+
+`temp_date <- lapply(selection,function(x){anydate(get_dataset_date(x))})`   
+
+Each dataset has a *from* and a *to* date : 
+                                               
+`from_date = lapply(temp_date,function(x){x[1]})`                                                  
+`to_date = lapply(temp_date,function(x){anydate(x[2])})`                                                  
+
+Then bind them in a single table : 
+
+`temp_dates = cbind(from_date,to_date)`                                                  
+
+## Search in results by **tag-names**
 
 The **SEARCH_TAGS** function presents all TAGs presents in the whole selection : 
 
@@ -78,9 +92,8 @@ And then asks user to copy/paste some of those words to restrict the selection :
 
 The choice is here to generate a selection-Boolean-mask regarding TAGs, to use in a "bracket selection" : 
 
-`mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)=="hxl")}))`
-
-`temp_selected = y[mask]`
+`mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)=="hxl")}))`                                
+`temp_selected = y[mask]`                               
 
 ###  Function 
 
