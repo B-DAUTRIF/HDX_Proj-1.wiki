@@ -1,10 +1,14 @@
 Welcome to the HDX_Proj-1 wiki!
 
-If anyone goes there, you'll find a collection of resource site int the RESOURCES section. Here is a set of tools to exploit institutional APIs sharing humanitarian datas. 
+Here you will find : 
 
-This project uses **R** and **Python**, extensions to statistics application being the real purpose of the whole project. 
+- in the RESOURCES section : a collection of resource-sites, documentations and references about APIs (mainly HDX and Relief-Web at the moment)
 
-SEARCH categories tend to recap the code development step to give make this Wiki a either a *readme* file or a *ressource-pool* : each one is for the moment centered in clients application for main data-exchange platforms.
+- in the TOOLS AND NOMENCLATURES, a set of tools to work with institutional APIs sharing humanitarian datas 
 
-Hope you'll find it interesting ! Feel free to contact me if you had more to tell me about if.  
+- in the SEARCH categories tend to recap the code development step to give make this Wiki a either a *readme* file or a *ressource-pool* : each one is for the moment centered in clients application for main data-exchange platforms
+
+This project uses **R** and **Python**, statistics being the real goal of the whole project. 
+
+Hope you'll find something interesting in it ! Feel free to contact me or leave advice and comments.  
 
