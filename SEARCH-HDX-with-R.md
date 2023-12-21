@@ -1,5 +1,58 @@
 # Worksheet for searching in the HDX database
 
+*R_HDX_client_2.Rmd description*
+
+## List of package dependencies :    
+
+The whole project relies on existing codes, developed to communicate with humanitarian data sharing APIs. This script uses the HDX-R package, downloadable from *Github* :
+
+`install.packages("remotes")`
+
+`remotes::install_gitlab("dickoa/rhdx")`
+
+`library("rhdx")`
+
+Many contents and results from APIs are handled with *tidy* functions :            
+
+`install.packages("tidyverse")`
+
+Alternatively, install just dplyr:          
+
+`install.packages("dplyr")` 
+
+`library("dplyr")`
+
+`library("purrr")`
+
+Specific DATES and TIME management are necessary : 
+
+`library("lubridate")`
+
+`install.packages('lubridate')`
+
+`install.packages('anytime')`
+
+`library('anytime')`
+
+Finally, the client must share and manage connection with APIs through web protocols : 
+
+`install.packages("RCurl")`
+
+`library("RCurl")`
+
+## Configuration 
+
+See [R manual](https://rdrr.io/github/dickoa/rhdx/) page for more explanations about configuring the HDX-R client. Here is the simple command to build a new HDX configuration (uncomment lines if needed to adapt configuration) : 
+
+`set_rhdx_config(`
+`   hdx_site = "prod",`
+`#  hdx_key = NULL,`
+`   read_only = TRUE,`
+`#  hdx_config = NULL,`
+`#  hdx_config_file = NULL,`
+`#  configuration = NULL`
+`)`
+
 ## Search for words     
 
 See HDX_SEARCH function in "R_HDX_client_1.Rmd" : 
