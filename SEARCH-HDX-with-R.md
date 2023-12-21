@@ -45,12 +45,19 @@ Finally, the client must share and manage connection with APIs through web proto
 See [HDX-R manual](https://rdrr.io/github/dickoa/rhdx/) on for more explanations about configuring the HDX-R client. Here is the simple command to build a new HDX configuration (uncomment lines if needed to adapt configuration) : 
 
 `set_rhdx_config(`
+
 `   hdx_site = "prod",`
+
 `#  hdx_key = NULL,`
+
 `   read_only = TRUE,`
+
 `#  hdx_config = NULL,`
+
 `#  hdx_config_file = NULL,`
+
 `#  configuration = NULL`
+
 `)`
 
 ## Search in HDX     
