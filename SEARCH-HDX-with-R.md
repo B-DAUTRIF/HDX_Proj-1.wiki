@@ -6,39 +6,31 @@
 
 The whole project relies on existing codes, developed to communicate with humanitarian data sharing APIs. This script uses the HDX-R package, downloadable from *Github* :
 
-`install.packages("remotes")`
-
-`remotes::install_gitlab("dickoa/rhdx")`
-
-`library("rhdx")`
+`install.packages("remotes")`                                                                   
+`remotes::install_gitlab("dickoa/rhdx")`                                                                   
+`library("rhdx")`                                                                   
 
 Many contents and results from APIs are handled with *tidy* functions :            
 
-`install.packages("tidyverse")`
+`install.packages("tidyverse")`                                                                   
 
 Alternatively, install just dplyr:          
 
-`install.packages("dplyr")` 
-
-`library("dplyr")`
-
-`library("purrr")`
+`install.packages("dplyr")`                                                                    
+`library("dplyr")`                                                                   
+`library("purrr")`                                                                   
 
 Specific DATES and TIME management are necessary : 
 
-`library("lubridate")`
-
-`install.packages('lubridate')`
-
-`install.packages('anytime')`
-
-`library('anytime')`
+`library("lubridate")`                                                                   
+`install.packages('lubridate')`                                                                   
+`install.packages('anytime')`                                                                   
+`library('anytime')`                                                                   
 
 Finally, the client must share and manage connection with APIs through web protocols : 
 
-`install.packages("RCurl")`
-
-`library("RCurl")`
+`install.packages("RCurl")`                                                                   
+`library("RCurl")`                                                                   
 
 ## Configuration 
 
