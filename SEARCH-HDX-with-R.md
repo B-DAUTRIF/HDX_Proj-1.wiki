@@ -42,7 +42,7 @@ Finally, the client must share and manage connection with APIs through web proto
 
 ## Configuration 
 
-See [R manual](https://rdrr.io/github/dickoa/rhdx/) page for more explanations about configuring the HDX-R client. Here is the simple command to build a new HDX configuration (uncomment lines if needed to adapt configuration) : 
+See [HDX-R manual](https://rdrr.io/github/dickoa/rhdx/) on for more explanations about configuring the HDX-R client. Here is the simple command to build a new HDX configuration (uncomment lines if needed to adapt configuration) : 
 
 `set_rhdx_config(`
 `   hdx_site = "prod",`
@@ -53,31 +53,40 @@ See [R manual](https://rdrr.io/github/dickoa/rhdx/) page for more explanations a
 `#  configuration = NULL`
 `)`
 
-## Search for words     
+## Search in HDX     
 
-See HDX_SEARCH function in "R_HDX_client_1.Rmd" : 
+(See "R_HDX_client_1.Rmd")
 
-`temp = HDX_SEARCH()`
+To query the HDX database, HDX-R client provides the *search_datasets* function ; which gets at the minimum *Keywords*, *filters* and *rows* arguments. 
 
-or : 
+Example : 
 
-`temp = search_datasets("keyword")`
+`Keyword = "ebola"`
 
-Where multiple "keywords" can be used, synthax being : "word_1 word_2 ... word_n"
+`res = search_datasets("keyword")`
+
+Multiple "keywords" are possible with *space* separator (syntax : "word_1 word_2 ... word_n")
 
 ## Get informations about the pool 
 
-## Search in results by tag-names 
+Once the search arguments are passed to the HDX API, a set of results is returned : shaped as a list of special *HDX-dataset* objects. Each *dataset*
+containing DATEs (from / to) and TAGs, it is possible to perform a more specific search in the very results of the first query. *HDX-Proj* contains several functions that permit step by step selection with menus and keyboard entries :
 
-We can view *tag-names* presents in the whole selection : 
+## Search in results by tag-names
 
-`unique(unlist(lapply(y,function(x){get_tags_names(x)})))`
+The **SEARCH_TAGS** function presents all TAGs presents in the whole selection : 
 
-And then generate a selection-mask for selection regarding specific tags : 
+`print(unique(unlist(lapply(res, function(x){get_tags_names(x)}))))`
+
+And then asks user to copy/paste some of those words to restrict the selection : 
+
+`clef_recherche = readline("Enter TAG for selection : \n")`
+
+*at this point, no string ("",'') or separation symbols tolerated*
+
+The choice is here to generate a selection-Boolean-mask regarding TAGs, to use in a "bracket selection" : 
 
 `mask = unlist(lapply(temp,function(x){sum(get_tags_names(x)=="hxl")}))`
-
-And then get *datasets* in *selection* : 
 
 `temp_selected = y[mask]`
 
